@@ -35,8 +35,9 @@ jobs:
       fail-fast: false
       matrix:
         test:
-        - "test-01-minimal-loki-promtail"
-        - "test-02-minimal-loki-k8smonitoring"
+        # loki disabled: minio removed, no more s3 to test
+        #- "test-01-minimal-loki-promtail"
+        #- "test-02-minimal-loki-k8smonitoring"
         - "test-03-nginx-cert-manager"
         - "test-04-cnpg-x509-certificate-exporter-falco"
         - "test-05-kyverno"
