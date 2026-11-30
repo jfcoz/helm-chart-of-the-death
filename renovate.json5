@@ -20,7 +20,6 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["cooptilleuls/ingress-nginx-controller"],
       "registryUrls": ["https://ghcr.io"],
-      "pinDigests": true
     }
   ],
   "bumpVersions": [
