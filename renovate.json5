@@ -19,7 +19,8 @@
     {
       "matchDatasources": ["docker"],
       "matchPackageNames": ["cooptilleuls/ingress-nginx-controller"],
-      "registryUrls": ["https://ghcr.io"]
+      "registryUrls": ["https://ghcr.io"],
+      "pinDigests": true
     }
   ],
   "bumpVersions": [
@@ -35,7 +36,8 @@
       "fileFormat": "yaml",
       "managerFilePatterns": ["/(^|/)charts/.*/values.yaml$/"],
       "matchStrings": [
-        "$map(components[].*[].*, function($c,$r) { $match(repositories[name=$c.chart.repository].url,/^oci:/) ? { \"datasource\": \"docker\", \"depName\": $replace(repositories[name=$c.chart.repository].url,/^oci:\\/\\//,\"\") & \"/\" & $c.chart.name, \"currentValue\": $c.chart.version } : { \"datasource\": \"helm\", \"depName\": $c.chart.name, \"currentValue\": $c.chart.version, \"registryUrl\": repositories[name=$c.chart.repository].url }})"
+        "$map(components[].*[].*, function($c,$r) { $match(repositories[name=$c.chart.repository].url,/^oci:/) ? { \"datasource\": \"docker\", \"depName\": $replace(repositories[name=$c.chart.repository].url,/^oci:\\/\\//,\"\") & \"/\" & $c.chart.name, \"currentValue\": $c.chart.version } : { \"datasource\": \"helm\", \"depName\": $c.chart.name, \"currentValue\": $c.chart.version, \"registryUrl\": repositories[name=$c.chart.repository].url }})",
+        "components.ingress.nginxIngressController.values.controller.image.{\"datasource\": \"docker\", \"depName\": image, \"currentValue\": tag, \"currentDigest\": digest}"
       ]
     }
   ]
