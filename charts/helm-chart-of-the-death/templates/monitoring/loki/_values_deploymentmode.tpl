@@ -27,10 +27,10 @@ topologySpreadConstraints:
         app.kubernetes.io/instance: '{{ "{{" }} .Release.Name }}'
 {{- end }}
 
-{{/* values for deploymentMode=SingleBinary */}}
+{{/* values for deploymentMode=Monolithic */}}
 {{- define "monitoring.loki.deploymentMode.singleBinary" }}
 {{- $me := .Values.components.monitoring.loki }}
-deploymentMode: SingleBinary
+deploymentMode: Monolithic
 chunksCache:
   enabled: false
 resultsCache:
@@ -73,7 +73,7 @@ read:
 write:
   replicas: 0
 
-# deploymentMode: SingleBinary only
+# deploymentMode: Monolithic only
 singleBinary:
    replicas: 1
 {{- end }}
@@ -141,7 +141,7 @@ write:
   {{- end }}
   {{ include "monitoring.loki.topologySpreadConstraints" (list "write") | nindent 2 }}
 
-# deploymentMode: SingleBinary only, so we disable it
+# deploymentMode: Monolithic only, so we disable it
 singleBinary:
    replicas: 0
 {{- end }}
@@ -333,7 +333,7 @@ read:
 write:
   replicas: 0
 
-# deploymentMode: SingleBinary only, so we disable
+# deploymentMode: Monolithic only, so we disable
 singleBinary:
    replicas: 0
 {{- end }}
@@ -345,7 +345,7 @@ singleBinary:
 {{- template "monitoring.loki.deploymentMode.distributed" . }}
 {{- else if eq $me.config.deploymentMode "SimpleScalable" }}
 {{- template "monitoring.loki.deploymentMode.simpleScalable" . }}
-{{- else if eq $me.config.deploymentMode "SingleBinary" }}
+{{- else if eq $me.config.deploymentMode "Monolithic" }}
 {{- template "monitoring.loki.deploymentMode.singleBinary" . }}
 {{- else }}
 {{- fail "unknown deploymentMode" }}

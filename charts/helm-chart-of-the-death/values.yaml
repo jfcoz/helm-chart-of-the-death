@@ -349,8 +349,8 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: loki
-        version: "7.7.0"
-        repository: grafana
+        version: "12.0.0"
+        repository: grafana-community
       excludeFromBackup: true
       release:
         timeout: 20m

@@ -5,7 +5,7 @@
 http://loki-read.{{ $me.namespace}}:3100
 {{- else if eq $me.config.deploymentMode "Distributed" -}}
 http://loki-query-frontend.{{ $me.namespace}}:3100
-{{- else if eq $me.config.deploymentMode "SingleBinary" -}}
+{{- else if eq $me.config.deploymentMode "Monolithic" -}}
 http://loki.{{ $me.namespace}}:3100
 {{- else }}
 {{- fail "Unsupported monitoring.loki.config.deploymentMode" }}
@@ -19,7 +19,7 @@ http://loki.{{ $me.namespace}}:3100
 http://loki-write.{{ $me.namespace}}:3100
 {{- else if eq $me.config.deploymentMode "Distributed" -}}
 http://loki-distributor.{{ $me.namespace}}:3100
-{{- else if eq $me.config.deploymentMode "SingleBinary" -}}
+{{- else if eq $me.config.deploymentMode "Monolithic" -}}
 http://loki.{{ $me.namespace}}:3100
 {{- else }}
 {{- fail "Unsupported monitoring.loki.config.deploymentMode" }}

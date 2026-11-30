@@ -18,14 +18,7 @@ components:
     loki:
       managed: true
       config:
-        deploymentMode: SingleBinary
-      values:
-        loki:
-          compactor:
-            # retention needs delete_request_store but 404
-            retention_enabled: false
-        minio:
-          enabled: true
+        deploymentMode: Monolithic
 
     k8sMonitoring:
       managed: true
