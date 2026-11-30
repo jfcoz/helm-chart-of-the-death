@@ -202,7 +202,7 @@ components:
           image:
             registry: ghcr.io
             image: cooptilleuls/ingress-nginx-controller
-            tag: v1.15.16
+            tag: v1.15.17
             digest: sha256:13739483189a3352c74123c83441167e3d5e9e8f6a7864b3e7471b83d96cac48
 
 
