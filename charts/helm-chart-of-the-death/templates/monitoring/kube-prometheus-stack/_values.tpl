@@ -699,10 +699,6 @@ prometheus-node-exporter:
     rollingUpdate:
       maxUnavailable: 30%
   extraArgs:
-    # default from https://github.com/prometheus-community/helm-charts/blob/main/charts/kube-prometheus-stack/values.yaml#L2474
-    - --collector.filesystem.mount-points-exclude=^/(dev|proc|sys|var/lib/docker/.+|var/lib/kubelet/.+)($|/)
-    - --collector.filesystem.fs-types-exclude=^(autofs|binfmt_misc|bpf|cgroup2?|configfs|debugfs|devpts|devtmpfs|fusectl|hugetlbfs|iso9660|mqueue|nsfs|overlay|proc|procfs|pstore|rpc_pipefs|securityfs|selinuxfs|squashfs|sysfs|tracefs)$
-    # and custom
     - --collector.ethtool
     - --collector.ethtool.device-exclude="^(brq|tap|veth|vxlan|virbr|usb).*$"
 
