@@ -1212,6 +1212,118 @@ policyExclude:
         expression: "object.metadata.name.startsWith('networking-dra-driver') && object.metadata.namespace == 'gke-managed-networking-dra-driver'"
 {{- end }}
 
+{{- if eq .Values.cloudProvider "aws" }}
+# EKS DaemonSets in kube-system (namespace already excluded from the webhook: these exceptions are for background reports)
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-aws-node
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-capabilities
+        kind: ValidatingPolicy
+      - name: disallow-host-namespaces
+        kind: ValidatingPolicy
+      - name: disallow-host-path
+        kind: ValidatingPolicy
+      - name: disallow-host-ports
+        kind: ValidatingPolicy
+      - name: disallow-privileged-containers
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        # VPC CNI: exact match to not include aws-node-termination-handler
+        expression: "object.metadata.name.matches('^aws-node-[a-z0-9]{5}$') && object.metadata.namespace == 'kube-system'"
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-kube-proxy
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-host-namespaces
+        kind: ValidatingPolicy
+      - name: disallow-host-path
+        kind: ValidatingPolicy
+      - name: disallow-privileged-containers
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        expression: "object.metadata.name.startsWith('kube-proxy') && object.metadata.namespace == 'kube-system'"
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-ebs-csi-node
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-host-path
+        kind: ValidatingPolicy
+      - name: disallow-privileged-containers
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        # also matches ebs-csi-node-windows
+        expression: "object.metadata.name.startsWith('ebs-csi-node') && object.metadata.namespace == 'kube-system'"
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-efs-csi-node
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-host-namespaces
+        kind: ValidatingPolicy
+      - name: disallow-host-path
+        kind: ValidatingPolicy
+      - name: disallow-host-ports
+        kind: ValidatingPolicy
+      - name: disallow-privileged-containers
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        expression: "object.metadata.name.startsWith('efs-csi-node') && object.metadata.namespace == 'kube-system'"
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-efs-csi-controller
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-privileged-containers
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        expression: "object.metadata.name.startsWith('efs-csi-controller') && object.metadata.namespace == 'kube-system'"
+- apiVersion: policies.kyverno.io/v1
+  kind: PolicyException
+  metadata:
+    name: eks-aws-node-termination-handler
+    namespace: infra-kyverno
+    annotations:
+      helm.sh/resource-policy: keep
+  spec:
+    policyRefs:
+      - name: disallow-host-namespaces
+        kind: ValidatingPolicy
+      - name: disallow-host-path
+        kind: ValidatingPolicy
+    matchConditions:
+      - name: skip-by-name-and-namespace
+        expression: "object.metadata.name.startsWith('aws-node-termination-handler') && object.metadata.namespace == 'kube-system'"
+{{- end }}
+
 {{- end }}
 
 

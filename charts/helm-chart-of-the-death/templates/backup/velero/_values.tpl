@@ -14,8 +14,9 @@ snapshotsEnabled: false
 {{- if or
   (eq .Values.cloudProvider "none")
   (eq .Values.cloudProvider "scw")
+  (eq .Values.cloudProvider "aws")
 }}
-# enable NodeAgent to allow File System Backup when storageClass does not support snapshot (Scaleway Filestore, Cephfs...)
+# enable NodeAgent to allow File System Backup when storageClass does not support snapshot (Scaleway Filestore, AWS EFS, Cephfs...)
 deployNodeAgent: true
 {{- end }}
 
@@ -99,6 +100,15 @@ configuration:
       snapshotType: {{ $me.config.gcp.snapshotType | default "STANDARD" }}
   {{- end }}
 
+  {{- if and (eq .Values.cloudProvider "aws") $me.config.aws }}
+  # native EBS snapshots via velero-plugin-for-aws
+  volumeSnapshotLocation:
+  - name: default
+    provider: velero.io/aws
+    config:
+      region: {{ $me.config.aws.region | required "missing components.backup.velero.config.aws.region" }}
+  {{- end }}
+
 {{- if $me.config.gcp }}
 credentials:
   # Workload Identity : pas de cle, le KSA velero est lie au GSA
@@ -110,6 +120,16 @@ serviceAccount:
     name: {{ $me.config.gcp.kubernetesServiceAccount | default "velero" }}
     annotations:
       iam.gke.io/gcp-service-account: {{ $me.config.gcp.serviceAccount }}
+{{- else if (($me.config).aws).roleArn }}
+credentials:
+  # IRSA: no static key, the velero KSA assumes the IAM role
+  useSecret: false
+serviceAccount:
+  server:
+    # the IAM role trust policy is bound to system:serviceaccount:<namespace>:<KSA name>
+    name: {{ $me.config.aws.kubernetesServiceAccount | default "velero" }}
+    annotations:
+      eks.amazonaws.com/role-arn: {{ $me.config.aws.roleArn }}
 {{- else }}
 credentials:
   existingSecret: cloud-credentials
@@ -137,7 +157,7 @@ initContainers:
   {{- else }}
   - name: velero-plugin-for-aws
     # compatibility : https://github.com/vmware-tanzu/velero-plugin-for-aws/#compatibility
-    image: velero/velero-plugin-for-aws:v1.13.2
+    image: velero/velero-plugin-for-aws:v1.14.5
     volumeMounts:
       - name: plugins
         mountPath: /target
@@ -161,6 +181,7 @@ schedules:
       {{- end }}
       {{- if or
         (eq .Values.cloudProvider "scw")
+        (eq .Values.cloudProvider "aws")
       }}
       resourcePolicy:
         kind: ConfigMap
@@ -170,6 +191,7 @@ schedules:
 
 {{- if or
   (eq .Values.cloudProvider "scw")
+  (eq .Values.cloudProvider "aws")
 }}
 configMaps:
   resource-policies:
@@ -181,6 +203,9 @@ configMaps:
               csi:
                 {{- if (eq .Values.cloudProvider "scw") }}
                 driver: filestorage.csi.scaleway.com
+                {{- else if (eq .Values.cloudProvider "aws") }}
+                # EFS volumes cannot be snapshotted by the AWS plugin (EBS only)
+                driver: efs.csi.aws.com
                 {{- end }}
             action:
               type: fs-backup

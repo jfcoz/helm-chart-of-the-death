@@ -4,6 +4,9 @@
 ceph-block
 {{- else if eq .Values.cloudProvider "scw" -}}
 sbs-default
+{{- else if eq .Values.cloudProvider "aws" -}}
+{{- /* requires the EBS CSI driver and a gp3 StorageClass (not created by default on EKS) */ -}}
+gp3
 {{- else if eq .Values.cloudProvider "gcp" -}}
 standard-rwo
 {{- else }}
