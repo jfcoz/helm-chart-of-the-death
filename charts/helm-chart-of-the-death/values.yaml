@@ -43,7 +43,8 @@ general:
 
 features:
   gatewayAPI:
-    enabled: true
+    managed: true
+    used: true
     type: experimental
 
 repositories:

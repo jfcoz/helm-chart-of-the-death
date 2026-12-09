@@ -30,7 +30,7 @@ operator:
 
 rollOutCilliumPods: true
 
-{{- if .Values.features.gatewayAPI.enabled }}
+{{- if include "common.used" .Values.features.gatewayAPI }}
 gatewayAPI:
   enabled: true
 {{- end }}

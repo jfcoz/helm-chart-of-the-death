@@ -347,7 +347,7 @@ grafana:
       hosts:
         - grafana.{{ .Values.general.dnsWildcardSuffixes.ingress.nginx }}
   {{- end }}
-  {{- if .Values.features.gatewayAPI.enabled }}
+  {{- if include "common.used" .Values.features.gatewayAPI }}
   {{- /* TODO: add variables */}}
   route:
     main:

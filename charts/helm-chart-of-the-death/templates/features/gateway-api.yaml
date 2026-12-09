@@ -1,4 +1,4 @@
-{{- if .Values.features.gatewayAPI.enabled }}
+{{- if include "common.managed" .Values.features.gatewayAPI }}
 apiVersion: source.toolkit.fluxcd.io/v1
 kind: GitRepository
 metadata:

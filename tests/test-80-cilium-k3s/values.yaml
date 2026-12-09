@@ -9,7 +9,7 @@ general:
 
 features:
   gatewayAPI:
-    enabled: true
+    managed: true
     type: experimental
 
 components:

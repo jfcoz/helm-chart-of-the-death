@@ -11,3 +11,7 @@
 {{- if .Values.general.ingressWildcardSuffix }}
 {{ fail "general.ingressWildcardSuffix is deprecated. use general.dnsWildcardSuffixes.ingress.nginx instead" }}
 {{- end }}
+
+{{- if hasKey .Values.features.gatewayAPI "enabled" }}
+{{ fail "features.gatewayAPI.enabled is deprecated. use features.gatewayAPI.managed and features.gatewayAPI.used instead" }}
+{{- end }}

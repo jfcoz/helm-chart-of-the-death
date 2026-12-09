@@ -28,7 +28,7 @@ server:
     tls: true
     {{- end }}
 
-  {{- if .Values.features.gatewayAPI.enabled }}
+  {{- if include "common.used" .Values.features.gatewayAPI }}
   {{- /* TODO: add variables */}}
   httproute:
     enabled: true
