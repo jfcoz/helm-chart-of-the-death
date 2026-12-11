@@ -70,6 +70,18 @@ components:
           critical_tomorrow_oncall: https://replace_with_webhook.example.com
           warning_oncall: https://replace_with_webhook.example.com
           info_slack: https://replace_with_webhook.example.com
+        timeIntervals:
+          - name: cluster-stopped
+            time_intervals:
+              - times:
+                  - start_time: "19:55"
+                    end_time: "24:00"
+              - times:
+                  - start_time: "00:00"
+                    end_time: "07:30"
+              - weekdays: ["saturday:sunday"]
+        muteTimeIntervals:
+          - cluster-stopped
         customRoutes:
           severityCritical:
           - matchers:

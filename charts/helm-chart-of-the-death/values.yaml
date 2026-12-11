@@ -256,6 +256,24 @@ components:
           # warning_oncall: https://replace_with_webhook.example.com
           # info_slack: https://replace_with_webhook.example.com
           # falco_slack: https://replace_with_webhook.example.com
+        # alertmanager time intervals, see https://prometheus.io/docs/alerting/latest/configuration/#time_interval
+        timeIntervals: []
+        # - name: cluster-stopped
+        #   time_intervals:
+        #     - times:
+        #         - start_time: "19:55"
+        #           end_time: "24:00"
+        #     - times:
+        #         - start_time: "00:00"
+        #           end_time: "07:30"
+        #     - weekdays: ["saturday:sunday"]
+        # time intervals names during which notifications are muted (firing and resolved),
+        # e.g. when nodes are stopped at night: Prometheus and Alertmanager lose their in-memory
+        # alerts state on restart, so resolved notifications are never sent.
+        # Applied on all receiving routes except Watchdog. Not applied to customRoutes: set
+        # mute_time_intervals yourself on them.
+        muteTimeIntervals: []
+        # - cluster-stopped
         customRoutes:
           severityCritical: []
           # - matchers:

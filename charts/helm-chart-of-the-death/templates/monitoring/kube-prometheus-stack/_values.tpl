@@ -744,6 +744,9 @@ alertmanager:
               storage: 2Gi
   {{- if not (($me.values).alertmanager).config }}
   config:
+    {{- with ($me.config).timeIntervals }}
+    time_intervals: {{ toYaml . | nindent 6 }}
+    {{- end }}
     inhibit_rules:
     - equal:
       - namespace
@@ -766,6 +769,7 @@ alertmanager:
       target_matchers:
       - "severity = info"
 
+    {{- $muteTimeIntervals := ($me.config).muteTimeIntervals }}
     route:
       group_by:
       - namespace
@@ -799,6 +803,9 @@ alertmanager:
               - priority = "Critical"
             routes:
               - receiver: {{ . }}
+                {{- with $muteTimeIntervals }}
+                mute_time_intervals: {{ toJson . }}
+                {{- end }}
           {{- end }}
 
           {{- with (($falco.config).alerts).emergency }}
@@ -806,11 +813,17 @@ alertmanager:
               - priority = "Emergency"
             routes:
               - receiver: {{ . }}
+                {{- with $muteTimeIntervals }}
+                mute_time_intervals: {{ toJson . }}
+                {{- end }}
           {{- end }}
 
           {{- with (($falco.config).alerts).others }}
           - routes:
               - receiver: {{ . }}
+                {{- with $muteTimeIntervals }}
+                mute_time_intervals: {{ toJson . }}
+                {{- end }}
           {{- end }}
       {{- end }}
 
@@ -823,6 +836,9 @@ alertmanager:
           {{- end }}
 
           - receiver: critical_wakeup_oncall
+            {{- with $muteTimeIntervals }}
+            mute_time_intervals: {{ toJson . }}
+            {{- end }}
             #active_time_intervals:
             #  - "${cluster_default_servicelevel}"
 
@@ -834,6 +850,9 @@ alertmanager:
           {{- end }}
 
           - receiver: critical_tomorrow_oncall
+            {{- with $muteTimeIntervals }}
+            mute_time_intervals: {{ toJson . }}
+            {{- end }}
             #active_time_intervals:
             #  - "7h_5d"
 
@@ -843,6 +862,9 @@ alertmanager:
           # if alerts have duplicates thresholds, send first threshold alerts to day only oncall
           - routes:
               - receiver: critical_tomorrow_oncall
+                {{- with $muteTimeIntervals }}
+                mute_time_intervals: {{ toJson . }}
+                {{- end }}
             matchers:
             - alertname =~ "KubePersistentVolumeFillingUp|KubePersistentVolumeInodesFillingUp|CertificateRenewal|CertificateExpiration"
 
@@ -853,6 +875,9 @@ alertmanager:
           - routes:
             {{- if (($me.config).alerts).warning_oncall }}
             - receiver: warning_oncall
+              {{- with $muteTimeIntervals }}
+              mute_time_intervals: {{ toJson . }}
+              {{- end }}
             {{- end }}
 
             - receiver: 'null'
@@ -862,6 +887,9 @@ alertmanager:
         routes:
             {{- if (($me.config).alerts).info_slack }}
             - receiver: info_slack
+              {{- with $muteTimeIntervals }}
+              mute_time_intervals: {{ toJson . }}
+              {{- end }}
             {{- end }}
 
             - receiver: 'null'
