@@ -427,7 +427,7 @@ components:
       namespace: infra-x509
       chart:
         name: x509-certificate-exporter
-        version: "4.2.5"
+        version: "4.2.6"
         repository: enix
       release:
         timeout: 10m
