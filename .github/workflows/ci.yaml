@@ -49,6 +49,7 @@ jobs:
         - "test-20-velero"
         - "test-21-cert-manager-scw"
         - "test-13-aws"
+        - "test-30-wardpod"
         runson:
         - ubuntu-24.04
         - ubuntu-24.04-arm
