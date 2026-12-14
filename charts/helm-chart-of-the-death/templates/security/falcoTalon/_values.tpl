@@ -30,7 +30,7 @@ config:
           - Read sensitive file untrusted
           - Run shell untrusted
           - System user interactive
-          - Terminal shell in container
+          #- Terminal shell in container
           #- Contact K8S API Server From Container
           - Netcat Remote Code Execution in Container
           - Search Private Keys or Passwords
