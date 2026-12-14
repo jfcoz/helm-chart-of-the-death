@@ -1,0 +1,9 @@
+{{- $me := .Values.components.security.wardpod }}
+{{- if include "common.managed" $me }}
+{{- if not ($me.values.agent.serverURL) }}
+{{- fail "missing components.security.wardpod.values.agent.serverURL" }}
+{{- end }}
+{{- if not (or ($me.values.agent.existingSecret) ($me.values.agent.token)) }}
+{{- fail "missing components.security.wardpod.values.agent.(token|existingSecret)" }}
+{{- end }}
+{{- end }}

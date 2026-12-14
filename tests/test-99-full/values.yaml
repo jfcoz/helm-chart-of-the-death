@@ -242,7 +242,12 @@ components:
       managed: true
       helmResourcePolicyKeep: true
       namespace: infra-trivy
-
+    wardpod:
+      managed: true
+      values:
+        agent:
+          serverURL: "https://fake.address.example"
+          token: "test_token"
   audit:
     popeye:
       managed: true

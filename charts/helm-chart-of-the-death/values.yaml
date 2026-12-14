@@ -81,6 +81,8 @@ repositories:
     url: https://helm.scw.cloud/
   - name: stevehipwell
     url: https://stevehipwell.github.io/helm-charts/
+  - name: thomassamson-charts
+    url: oci://ghcr.io/thomassamson/charts
   - name: vmware-tanzu
     url: https://vmware-tanzu.github.io/helm-charts
 
@@ -638,6 +640,24 @@ components:
       release:
         timeout: 10m
       values: {}
+
+    wardpod:
+      managed: false
+      used: false
+      helmResourcePolicyKeep: true
+      namespace: infra-wardpod
+      chart:
+        name: wardpod-agent
+        version: "0.8.43"
+        repository: thomassamson-charts
+      release:
+        timeout: 10m
+      values: {}
+      # agent:
+      #   serverURL: https://your_client_slug.wardpod.com
+      #   existingSecret: wardpod-agent
+      #   # or
+      #   token: "your_token"
 
   audit:
     popeye:
