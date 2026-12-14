@@ -178,7 +178,7 @@ components:
       namespace: infra-argocd
       chart:
         name: argocd-image-updater
-        version: "1.5.1"
+        version: "1.5.3"
         repository: argo
       values: {}
 
