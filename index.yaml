@@ -14,6 +14,18 @@ entries:
     version: 0.0.1
   helm-chart-of-the-death:
   - apiVersion: v2
+    created: "2026-12-15T15:36:12.389596691Z"
+    description: One chart to rule them all !
+    digest: 9c7916b770bbc4eb79a14010bea7a1abbd5da214361bed8040a99f66eef4fbcc
+    icon: https://raw.githubusercontent.com/jfcoz/helm-chart-of-the-death/refs/heads/main/docs/media/helm-chart-of-the-death_64.png
+    maintainers:
+    - email: julien-helmchartofthedeath@francoz.net
+      name: jfcoz
+    name: helm-chart-of-the-death
+    urls:
+    - https://github.com/jfcoz/helm-chart-of-the-death/releases/download/helm-chart-of-the-death-4.17.4/helm-chart-of-the-death-4.17.4.tgz
+    version: 4.17.4
+  - apiVersion: v2
     created: "2026-12-15T11:45:59.632563726Z"
     description: One chart to rule them all !
     digest: 19e3f6304ad44f46851b0844f0670d8c9087d8fc856aa9d2f5e462905a2a0198
@@ -6492,4 +6504,4 @@ entries:
     urls:
     - https://github.com/jfcoz/helm-chart-of-the-death/releases/download/helm-chart-of-the-death-0.2.6/helm-chart-of-the-death-0.2.6.tgz
     version: 0.2.6
-generated: "2026-12-15T11:45:59.633168729Z"
+generated: "2026-12-15T15:36:12.391151623Z"
