@@ -517,7 +517,7 @@ components:
       namespace: infra-velero
       chart:
         name: velero
-        version: "12.2.5"
+        version: "12.2.6"
         repository: vmware-tanzu
       release:
         timeout: 10m
