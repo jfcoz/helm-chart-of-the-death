@@ -1,6 +1,8 @@
 multiZone: false
 cloudProvider: scw
 
+kubernetesDistribution: kind
+
 general:
   clusterName: change-me
   grafanaAdminPassword: change_me
