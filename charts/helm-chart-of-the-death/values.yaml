@@ -270,7 +270,7 @@ components:
         #     - times:
         #         - start_time: "00:00"
         #           end_time: "07:30"
-        #     - weekdays: ["saturday:sunday"]
+        #     - weekdays: ["saturday", "sunday"]
         # time intervals names during which notifications are muted (firing and resolved),
         # e.g. when nodes are stopped at night: Prometheus and Alertmanager lose their in-memory
         # alerts state on restart, so resolved notifications are never sent.
