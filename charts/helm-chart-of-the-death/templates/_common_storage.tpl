@@ -17,6 +17,12 @@ sbs-default
 gp3
 {{- else if eq .Values.cloudProvider "gcp" -}}
 standard-rwo
+{{- else if eq .Values.cloudProvider "ovh" -}}
+{{- if eq .Values.kubernetesDistribution "k3s" -}}
+local-path
+{{- else }}
+csi-cinder-high-speed
+{{- end }}
 {{- else }}
 {{- fail "unsupported cloudProvider" }}
 {{- end }}
