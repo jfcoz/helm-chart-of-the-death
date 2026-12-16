@@ -30,6 +30,15 @@ collect:
 scanner:
   serverMatch: true
 
+  {{- if not (include "common.used" .Values.components.security.trivy) }}
+  cache:
+    sizeLimit: 1Gi
+    persistence:
+      enabled: true
+      storageClass: {{ include "common.storage.rwo" . }}
+      size: 1Gi
+  {{- end }}
+
 {{- end }}
 
 
