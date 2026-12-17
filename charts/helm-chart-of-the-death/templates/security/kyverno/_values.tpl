@@ -33,7 +33,7 @@ admissionController:
         cpu: 100m
         memory: 150M
       limits:
-        memory: 150M
+        memory: 200M
   podAnnotations:
     cluster-autoscaler.kubernetes.io/safe-to-evict-local-volumes: sigstore
 
