@@ -291,6 +291,19 @@ customRules:
           )
         )
     {{- end }}
+    {{- if include "common.used" .Values.components.security.wardpod }}
+    - macro: k8s_containers
+      override:
+        condition: append
+      condition: |
+        or (
+          k8s.ns.name = "{{ .Values.components.security.wardpod.namespace}}"
+          and container.image.repository in (
+            thomassamson33/wardpod-agent,
+            mirror.gcr.io/thomassamson33/wardpod-agent
+          )
+        )
+    {{- end }}
     {{- if include "common.used" .Values.components.storage.rook }}
     - macro: k8s_containers
       override:
