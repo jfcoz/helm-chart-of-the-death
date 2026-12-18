@@ -11,10 +11,10 @@ metadata:
     {{- end }}
 spec:
   {{- if or
-           (include "common.used" .Values.components.monitoring.kubePrometheusStack)
+           (include "common.managed" .Values.components.monitoring.kubePrometheusStack)
   }}
   dependsOn:
-    {{- if include "common.used" .Values.components.monitoring.kubePrometheusStack }}
+    {{- if include "common.managed" .Values.components.monitoring.kubePrometheusStack }}
     - name: prometheus
       namespace: infra-prometheus
     {{- end }}
