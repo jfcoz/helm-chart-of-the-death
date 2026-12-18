@@ -1,5 +1,5 @@
 multiZone: false
-cloudProvider: scw
+cloudProvider: none
 
 kubernetesDistribution: kind
 
