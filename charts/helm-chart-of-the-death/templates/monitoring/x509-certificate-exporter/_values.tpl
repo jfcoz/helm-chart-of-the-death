@@ -57,11 +57,11 @@ hostPathsExporter:
         - /var/lib/rancher/k3s/agent/
   resources:
     requests:
-      cpu: 1m
+      cpu: 2m
       memory: 30M
     limits:
       cpu: 1000m
-      memory: 30M
+      memory: 45M
 {{- end }}
 
 secretsExporter:
