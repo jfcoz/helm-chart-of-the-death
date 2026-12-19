@@ -403,7 +403,7 @@ components:
       namespace: infra-opentelemetry
       chart:
         name: opentelemetry-operator
-        version: "0.131.0"
+        version: "0.132.0"
         repository: opentelemetry
       release:
         timeout: 5m
