@@ -39,6 +39,8 @@ scanner:
       size: 1Gi
   {{- end }}
 
+podLabels:
+  velero.io/exclude-from-backup: "true"
 {{- end }}
 
 
