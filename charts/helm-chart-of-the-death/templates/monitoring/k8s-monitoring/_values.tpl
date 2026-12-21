@@ -35,6 +35,9 @@ podLogsViaLoki:
 nodeLogs:
   enabled: true
   collector: alloy-logs
+  journal:
+    # do not re-read 8 hours by default
+    maxAge: 10m
 
 
 
