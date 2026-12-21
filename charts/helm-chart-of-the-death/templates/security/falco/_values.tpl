@@ -300,6 +300,7 @@ customRules:
           k8s.ns.name = "{{ .Values.components.security.wardpod.namespace}}"
           and container.image.repository in (
             thomassamson33/wardpod-agent,
+            docker.io/thomassamson33/wardpod-agent,
             mirror.gcr.io/thomassamson33/wardpod-agent
           )
         )
