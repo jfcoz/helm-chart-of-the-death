@@ -2,7 +2,7 @@
 set -e
 set -o pipefail
 shopt -s nullglob
-set -x
+#set -x
 
 if ! yq --version | grep mikefarah >/dev/null; then
 	echo "bad yq version used" 1>&2
