@@ -6,6 +6,9 @@
   // "printConfig": true,
   "timezone": "Europe/Paris",
   "rebaseWhen": "behind-base-branch",
+  "semanticCommits": "enabled",
+  "semanticCommitType": "fix",
+  "semanticCommitScope": "deps",
   "packageRules": [
     {
       // automerge patch
@@ -22,13 +25,13 @@
       "registryUrls": ["https://ghcr.io"],
     }
   ],
-  "bumpVersions": [
-    {
-      "filePatterns": ["{{packageFileDir}}/Chart.{yaml,yml}"],
-      "matchStrings": ["version:\\s(?<version>[^\\s]+)"],
-      "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
-    }
-  ],
+  // "bumpVersions": [
+  //   {
+  //     "filePatterns": ["{{packageFileDir}}/Chart.{yaml,yml}"],
+  //     "matchStrings": ["version:\\s(?<version>[^\\s]+)"],
+  //     "bumpType": "{{#if isPatch}}patch{{else}}minor{{/if}}"
+  //   }
+  // ],
   "customManagers": [
     {
       "customType": "jsonata",

@@ -1,0 +1,17 @@
+{
+  "include-component-in-tag": true,
+  "include-v-in-tag": false,
+  "separate-pull-requests": true,
+  "packages": {
+    "charts/helm-chart-of-the-death": {
+      "component": "helm-chart-of-the-death",
+      "release-type": "simple",
+      "extra-files": [{ "type": "generic", "path": "Chart.yaml" }]
+    },
+    "charts/custom-objects-only": {
+      "component": "custom-objects-only",
+      "release-type": "simple",
+      "extra-files": [{ "type": "generic", "path": "Chart.yaml" }]
+    }
+  }
+}
