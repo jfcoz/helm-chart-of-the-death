@@ -27,8 +27,16 @@ jobs:
             exit 1
           fi
 
-  lint-test:
+  render-tests:
     needs: check-rebase
+    timeout-minutes: 5
+    runs-on: ubuntu-latest
+    steps:
+      - name: run all tests
+        run: tests/run_tests.sh repo
+
+  lint-test:
+    needs: render-tests
     timeout-minutes: 10
 
     strategy:
