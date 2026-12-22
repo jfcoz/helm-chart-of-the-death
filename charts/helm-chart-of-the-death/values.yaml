@@ -709,7 +709,7 @@ components:
       managed: false
       used: false
       helmResourcePolicyKeep: true
-      namespace: opensearch-operator
+      namespace: infra-opensearch-operator
       chart:
         name: opensearch-operator
         version: "3.0.14"

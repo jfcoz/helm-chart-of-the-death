@@ -1,6 +1,13 @@
 {{/* values */}}
 {{- define "database.opensearchOperator.defaultValues" }}
 {{- $me := .Values.components.database.opensearchOperator }}
+
+manager:
+  resources:
+    requests:
+      cpu: 10m
+      memory: 200Mi
+
 webhook:
 {{- if include "common.used" .Values.components.security.certManager }}
   enabled: true
