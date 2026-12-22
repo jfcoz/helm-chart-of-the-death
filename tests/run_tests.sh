@@ -10,10 +10,10 @@ if ! yq --version | grep mikefarah >/dev/null; then
 	exit 1
 fi
 
-helm repo update
-
 if [ ! -z "$1" ]; then
 	FLAG="$1"
+else
+	helm repo update
 fi
 
 cd $(dirname $0)
