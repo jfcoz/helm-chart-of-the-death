@@ -74,8 +74,9 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-        #with:
-        #  fetch-depth: 0
+        with:
+          # needed for list-changed
+          fetch-depth: 0
 
       - name: Set up Helm
         uses: azure/setup-helm@v5.1.0
