@@ -969,7 +969,7 @@ additionalPrometheusRulesMap:
             expr: gotk_resource_info{customresource_kind="HelmRelease", ready!="True"} > 0
             for: 30m
             labels:
-              severity: critical
+              severity: critical_tomorrow
               service: fluxcd
               exported_instance: '{{ "{{" }} $labels.exported_namespace }}/{{ "{{" }} $labels.name }}'
             annotations:
@@ -989,7 +989,7 @@ additionalPrometheusRulesMap:
             expr: gotk_resource_info{customresource_kind="Kustomization", ready!="True"} > 0
             for: 15m
             labels:
-              severity: critical
+              severity: critical_tomorrow
               service: fluxcd
               exported_instance: '{{ "{{" }} $labels.exported_namespace }}/{{ "{{" }} $labels.name }}'
             annotations:
