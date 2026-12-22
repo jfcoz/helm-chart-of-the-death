@@ -75,7 +75,11 @@ write:
 
 # deploymentMode: Monolithic only
 singleBinary:
-   replicas: 1
+  replicas: 1
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 {{- end }}
 
 
@@ -123,11 +127,19 @@ backend:
   podAnnotations:
     cluster-autoscaler.kubernetes.io/safe-to-evict-local-volumes: tmp,sc-rules-volume
   {{ include "monitoring.loki.topologySpreadConstraints" (list "backend") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 read:
   replicas: 3
   podAnnotations:
     cluster-autoscaler.kubernetes.io/safe-to-evict-local-volumes: tmp,data
   {{ include "monitoring.loki.topologySpreadConstraints" (list "read") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 write:
   replicas: 3
   {{- if $me.excludeFromBackup }}
@@ -140,6 +152,10 @@ write:
       velero.io/exclude-from-backup: "true"
   {{- end }}
   {{ include "monitoring.loki.topologySpreadConstraints" (list "write") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 
 # deploymentMode: Monolithic only, so we disable it
 singleBinary:
@@ -186,6 +202,10 @@ compactor:
   #      accessModes:
   #      - ReadWriteOnce
   #      storageClass: {{ include "common.storage.rwo" . }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 # disable lokiCanary. It makes lots of requests/volume/logs to monitor latency
 lokiCanary:
   enabled: false
@@ -204,6 +224,10 @@ distributor:
     limits:
       memory: 100M
   {{ include "monitoring.loki.topologySpreadConstraints" (list "distributor") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 
 queryFrontend:
   autoscaling:
@@ -218,6 +242,10 @@ queryFrontend:
     limits:
       memory: 200M
   {{ include "monitoring.loki.topologySpreadConstraints" (list "queryFrontend") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 queryScheduler:
   replicas: 1
   # Not available
@@ -232,6 +260,10 @@ queryScheduler:
     limits:
       memory: 200M
   {{ include "monitoring.loki.topologySpreadConstraints" (list "queryScheduler") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 ingester:
   enabled: true
   autoscaling:
@@ -267,6 +299,10 @@ ingester:
   extraArgs:
     # default log level is info
     - -log.level=warn
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 patternIngester:
   replicas: 1
   {{ include "monitoring.loki.topologySpreadConstraints" (list "patternIngester") | nindent 2 }}
@@ -291,6 +327,10 @@ querier:
       memory: 100M
     #limits:
     #  memory: 100M
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 ## if zoneAwareReplication is enabled, rollout operator is needed
 ## found and existing instance with a problem in the ring : https://github.com/grafana/loki/issues/17822
 #rollout_operator:
@@ -300,6 +340,10 @@ ruler:
   storage:
     type: local
   {{ include "monitoring.loki.topologySpreadConstraints" (list "ruler") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 indexGateway:
   replicas: 1
   # Not available
@@ -316,6 +360,10 @@ indexGateway:
     # default log level is info
     - -log.level=warn
   {{ include "monitoring.loki.topologySpreadConstraints" (list "indexGateway") | nindent 2 }}
+  {{- with include "monitoring.loki.loki.objectstoreExtraEnv" . }}
+  extraEnv:
+    {{ . | nindent 4 }}
+  {{- end }}
 
 # Cf https://grafana.com/docs/loki/latest/setup/install/helm/install-microservices/
 bloomPlanner:

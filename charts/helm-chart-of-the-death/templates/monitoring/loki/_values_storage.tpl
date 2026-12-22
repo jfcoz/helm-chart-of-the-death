@@ -2,7 +2,6 @@
 {{- define "monitoring.loki.loki.storage" }}
 {{- $me := .Values.components.monitoring.loki }}
 
-
 {{- if .Capabilities.APIVersions.Has "objectbucket.io/v1alpha1" }}
 type: s3
 use_thanos_objstore: true
@@ -12,14 +11,11 @@ bucketNames:
   ruler: unused
 object_store:
   s3:
-    access_key_id: '{{ "{{" }} (((lookup "v1" "Secret" {{ $me.namespace | quote }} "loki-bucket").data).AWS_ACCESS_KEY_ID) | default "QnVja2V0U2VjcmV0Tm90QXZhaWxhYmxlWWV0" | b64dec }}'
-    secret_access_key: '{{ "{{" }} (((lookup "v1" "Secret" {{ $me.namespace | quote }} "loki-bucket").data).AWS_SECRET_ACCESS_KEY) | default "QnVja2V0U2VjcmV0Tm90QXZhaWxhYmxlWWV0" | b64dec }}'
+    access_key_id: ${ACCESS_KEY_ID}
+    secret_access_key: ${SECRET_ACCESS_KEY}
     endpoint: '{{ "{{" }} (((lookup "v1" "ConfigMap" {{ $me.namespace | quote }} "loki-bucket").data).BUCKET_HOST) | default "bucket configmap not available yet" }}'
     insecure: true
     bucket_lookup_type: path
-
-
-
 
 {{- else if eq .Values.cloudProvider "aws" }}
 type: s3
@@ -55,16 +51,14 @@ bucketNames:
   ruler: unused
 object_store:
   s3:
-    access_key_id: '{{ "{{" }} (((lookup "v1" "Secret" {{ $me.namespace | quote }} "loki-bucket").data).AWS_ACCESS_KEY_ID) | default "QnVja2V0U2VjcmV0Tm90QXZhaWxhYmxlWWV0" | b64dec }}'
-    secret_access_key: '{{ "{{" }} (((lookup "v1" "Secret" {{ $me.namespace | quote }} "loki-bucket").data).AWS_SECRET_ACCESS_KEY) | default "QnVja2V0U2VjcmV0Tm90QXZhaWxhYmxlWWV0" | b64dec }}'
+    access_key_id: ${ACCESS_KEY_ID}
+    secret_access_key: ${SECRET_ACCESS_KEY}
     {{- if $me.config.aws.endpoint }}
     endpoint: {{ $me.config.aws.endpoint | quote }}
     {{- end }}
     # access_key_id/secret_access_key not needed, we use the serviceAccount role
     region: {{ $me.config.aws.region | required "missing monitoring.loki.config.aws.region" }}
     bucket_lookup_type: path
-
-
 
 {{- else if ($me.values.minio).enabled }}
 # use_thanos_objstore must be false in case minio is enabled
@@ -77,11 +71,9 @@ use_thanos_objstore: true
 bucketNames:
   chunks: chunks
   ruler: unused
-{{- end }}
+{{- end -}}
 
-
-
-{{- end }}
+{{- end -}}
 
 
 
@@ -100,5 +92,43 @@ s3
 s3
 {{- else -}}
 {{ fail "monitoning.loki.loki.objectore not implemented yet for this cloudProvider" }}
+{{- end -}}
+{{- end -}}
+
+
+
+{{/* values for loki storage extraEnv for services needing access to the storage */}}
+{{- define "monitoring.loki.loki.objectstoreExtraEnv" -}}
+{{- $me := .Values.components.monitoring.loki -}}
+{{- if .Capabilities.APIVersions.Has "objectbucket.io/v1alpha1" -}}
+- name: ACCESS_KEY_ID
+  valueFrom:
+    secretKeyRef:
+      name: loki-bucket
+      key: AWS_ACCESS_KEY_ID
+- name: SECRET_ACCESS_KEY
+  valueFrom:
+    secretKeyRef:
+      name: loki-bucket
+      key: AWS_SECRET_ACCESS_KEY
+{{- else if eq .Values.cloudProvider "aws" -}}
+{{/* nothing, pod role */}}
+{{- else if eq .Values.cloudProvider "gcp" -}}
+{{/* nothing, pod role */}}
+{{- else if eq .Values.cloudProvider "scw" -}}
+- name: ACCESS_KEY_ID
+  valueFrom:
+    secretKeyRef:
+      name: loki-bucket
+      key: AWS_ACCESS_KEY_ID
+- name: SECRET_ACCESS_KEY
+  valueFrom:
+    secretKeyRef:
+      name: loki-bucket
+      key: AWS_SECRET_ACCESS_KEY
+{{- else if ($me.values.minio).enabled -}}
+{{/* no more minio */}}
+{{- else -}}
+{{ fail "monitoning.loki.loki.objectoreExtraEnv not implemented yet for this cloudProvider" }}
 {{- end -}}
 {{- end }}
