@@ -32,6 +32,12 @@ jobs:
     timeout-minutes: 5
     runs-on: ubuntu-latest
     steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Helm
+        uses: azure/setup-helm@v5.1.0
+
       - name: run all tests
         run: tests/run_tests.sh repo
 
@@ -68,8 +74,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v7.0.1
-        with:
-          fetch-depth: 0
+        #with:
+        #  fetch-depth: 0
 
       - name: Set up Helm
         uses: azure/setup-helm@v5.1.0
