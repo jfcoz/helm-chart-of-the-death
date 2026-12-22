@@ -5,7 +5,7 @@
 global:
   # we add the final dot to use only absolute dns names
   # TODO: upstream PR
-  clusterDomain: "cluster.local."
+  # clusterDomain: "cluster.local."
   {{- if eq .Values.cloudProvider "scw" }}
   # Scaleway uses coredns but loki uses kube-dns by default: https://github.com/grafana/loki/issues/7287
   dnsService: coredns
