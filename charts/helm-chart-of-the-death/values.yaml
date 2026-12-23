@@ -381,7 +381,7 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: loki
-        version: "22.6.0"
+        version: "22.6.1"
         repository: grafana-community
       excludeFromBackup: true
       release:
