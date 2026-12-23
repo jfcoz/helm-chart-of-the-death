@@ -218,7 +218,7 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: datadog
-        version: "3.291.2"
+        version: "3.293.0"
         repository: datadog
       release:
         timeout: 5m
