@@ -650,7 +650,7 @@ components:
       namespace: infra-wardpod
       chart:
         name: wardpod-agent
-        version: "0.8.44"
+        version: "0.8.45"
         repository: thomassamson-charts
       release:
         timeout: 10m
