@@ -1,5 +1,20 @@
 # Changelog
 
+## [4.32.0](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.31.9...helm-chart-of-the-death-4.32.0) (2026-12-23)
+
+
+### Features
+
+* add valkey operator ([#644](https://github.com/jfcoz/helm-chart-of-the-death/issues/644)) ([4ec4149](https://github.com/jfcoz/helm-chart-of-the-death/commit/4ec41490666c31dd9f3e3a18fc2f1d98a9fabf08))
+* Alertmanager mute time intervals ([#672](https://github.com/jfcoz/helm-chart-of-the-death/issues/672)) ([1eeaf0a](https://github.com/jfcoz/helm-chart-of-the-death/commit/1eeaf0a749eee031deecb3ded03f7660ad839339))
+* use exand-env for bucket secrets ([#668](https://github.com/jfcoz/helm-chart-of-the-death/issues/668)) ([e259cf7](https://github.com/jfcoz/helm-chart-of-the-death/commit/e259cf7bd47fd1c10fe8b4fbbf30ae4b844e683d))
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/thomassamson/charts/wardpod-agent docker tag to v0.8.46 ([#669](https://github.com/jfcoz/helm-chart-of-the-death/issues/669)) ([c01bd24](https://github.com/jfcoz/helm-chart-of-the-death/commit/c01bd24754b45b0add21a8878ab8ad25a300012d))
+* **deps:** update helm release loki to v22.6.1 ([#673](https://github.com/jfcoz/helm-chart-of-the-death/issues/673)) ([2f179dd](https://github.com/jfcoz/helm-chart-of-the-death/commit/2f179ddfd729f7d6f425f5c67f73b06ada71927b))
+
 ## [4.31.9](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.31.8...helm-chart-of-the-death-4.31.9) (2026-12-23)
 
 
