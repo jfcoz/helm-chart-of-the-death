@@ -7,7 +7,6 @@
   "timezone": "Europe/Paris",
   "rebaseWhen": "behind-base-branch",
   "semanticCommits": "enabled",
-  "semanticCommitType": "fix",
   "semanticCommitScope": "deps",
   "packageRules": [
     {
@@ -23,6 +22,10 @@
       "matchDatasources": ["docker"],
       "matchPackageNames": ["cooptilleuls/ingress-nginx-controller"],
       "registryUrls": ["https://ghcr.io"],
+    },
+    {
+      "matchFileNames": ["charts/**"],
+      "semanticCommitType": "fix"
     }
   ],
   // "bumpVersions": [
