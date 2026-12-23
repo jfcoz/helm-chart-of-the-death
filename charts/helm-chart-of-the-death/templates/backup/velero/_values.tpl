@@ -1,3 +1,12 @@
+{{- define "backup.velero.monitorDelay" }}
+{{- if .Values.maintenance.weekendShutdown -}}
+3
+{{- else -}}
+1
+{{- end }}
+{{- end }}
+
+
 {{/* default values */}}
 {{- define "backup.velero.defaultValues" }}
 {{- $me := .Values.components.backup.velero }}
@@ -247,21 +256,12 @@ metrics:
         annotations:
           summary: 'At least one Velero backup deletion failure on schedule {{ "{{" }} $labels.schedule }}'
       - alert: VeleroMissingSchedule
-        # age of the last successful backup > 26h ; max_over_time keeps the value across velero restarts / cluster downtime
-        expr: time() - max by (schedule) (max_over_time(velero_backup_last_successful_timestamp{schedule=~".+"}[3d])) > 93600
-        for: 15m
+        expr: sum(rate(velero_backup_attempt_total{schedule=~".+"}[{{ include "backup.velero.monitorDelay" . }}d])) by (schedule) == 0
+        for: 3m
         labels:
           severity: critical_tomorrow
         annotations:
-          summary: 'No successful Velero backup since more than 26h on schedule {{ "{{" }} $labels.schedule }}'
-      - alert: VeleroNoSuccessfulBackupMetric
-        # no successful backup metric at all for 26h : velero down for a long time, or never succeeded (not covered by VeleroMissingSchedule after 3d)
-        expr: absent_over_time(velero_backup_last_successful_timestamp{schedule=~".+"}[26h])
-        for: 15m
-        labels:
-          severity: critical_tomorrow
-        annotations:
-          summary: 'No successful Velero scheduled backup metric since more than 26h'
+          summary: 'No Velero backup since {{ include "backup.velero.monitorDelay" . }} day on schedule {{ "{{" }} $labels.schedule }}'
 {{- end }}
 
 {{/* merged values : default + user  */}}

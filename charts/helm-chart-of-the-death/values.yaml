@@ -2,6 +2,14 @@
 cloudProvider: none
 multiZone: true
 
+maintenance:
+  # cluster maintenance information. Used to schedule backup during day if cluster is shutdown during the night
+  # and/or increase backup monitoring delay if it is shutdown during the week-end
+  # if cluster is shutdown during the night
+  nightShutdown: false
+  # if cluster is shutdown during the night
+  weekendShutdown: false
+
 # kind/k3s
 kubernetesDistribution: none
 
