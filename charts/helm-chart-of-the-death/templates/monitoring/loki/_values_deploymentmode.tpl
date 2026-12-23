@@ -266,6 +266,12 @@ queryScheduler:
   {{- end }}
 ingester:
   enabled: true
+  ###########################################################################
+  #                                                                         #
+  #        Temporaire pendant tests uniquement                              #
+  #                                                                         #
+  ###########################################################################
+  terminationGracePeriodSeconds: 10
   autoscaling:
     enabled: true
     # at least 2 live replicas required, could only find 1

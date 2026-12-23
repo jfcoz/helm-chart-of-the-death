@@ -6,16 +6,25 @@
 type: s3
 use_thanos_objstore: true
 bucketNames:
-  chunks: '{{ "{{" }} (((lookup "v1" "ConfigMap" {{ $me.namespace | quote }} "loki-bucket").data).BUCKET_NAME) | default "bucket configmap not available yet" }}'
+  chunks: ${CHUNKS_BUCKET}
   # https://github.com/grafana/loki/pull/19882
   ruler: unused
 object_store:
+  # https://grafana.com/docs/loki/latest/configure/#thanos_object_store_config
   s3:
     access_key_id: ${ACCESS_KEY_ID}
     secret_access_key: ${SECRET_ACCESS_KEY}
-    endpoint: '{{ "{{" }} (((lookup "v1" "ConfigMap" {{ $me.namespace | quote }} "loki-bucket").data).BUCKET_HOST) | default "bucket configmap not available yet" }}'
+    endpoint: ${BUCKET_HOST}.cluster.local:${BUCKET_PORT}
+    #endpoint: ${BUCKET_HOST}.cluster.local.:${BUCKET_PORT}
+    # same as ceph-bucket storageClass
+    #region: us-east-1
+    # same as working tempo
+    #region: rook
+    # region from OBC configmap
+    region: ${BUCKET_REGION}
     insecure: true
     bucket_lookup_type: path
+    dualstack_enabled: false
 
 {{- else if eq .Values.cloudProvider "aws" }}
 type: s3
@@ -111,6 +120,26 @@ s3
     secretKeyRef:
       name: loki-bucket
       key: AWS_SECRET_ACCESS_KEY
+- name: CHUNKS_BUCKET
+  valueFrom:
+    configMapKeyRef:
+      name: loki-bucket
+      key: BUCKET_NAME
+- name: BUCKET_HOST
+  valueFrom:
+    configMapKeyRef:
+      name: loki-bucket
+      key: BUCKET_HOST
+- name: BUCKET_PORT
+  valueFrom:
+    configMapKeyRef:
+      name: loki-bucket
+      key: BUCKET_PORT
+- name: BUCKET_REGION
+  valueFrom:
+    configMapKeyRef:
+      name: loki-bucket
+      key: BUCKET_REGION
 {{- else if eq .Values.cloudProvider "aws" -}}
 {{/* nothing, pod role */}}
 {{- else if eq .Values.cloudProvider "gcp" -}}
