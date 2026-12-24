@@ -3,6 +3,9 @@ name: helm-chart-of-the-death
 description: "One chart to rule them all !"
 version: 4.32.4  # x-release-please-version
 icon: https://raw.githubusercontent.com/jfcoz/helm-chart-of-the-death/refs/heads/main/docs/media/helm-chart-of-the-death_64.png
+home: https://github.com/jfcoz/helm-chart-of-the-death
+sources:
+  - https://github.com/jfcoz/helm-chart-of-the-death/tree/main/charts/helm-chart-of-the-death
 maintainers:
 - name: jfcoz
   email: julien-helmchartofthedeath@francoz.net
