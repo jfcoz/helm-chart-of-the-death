@@ -1,5 +1,14 @@
 # Changelog
 
+## [4.32.4](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.3...helm-chart-of-the-death-4.32.4) (2026-12-24)
+
+
+### Bug Fixes
+
+* add falco priorityclass ([#689](https://github.com/jfcoz/helm-chart-of-the-death/issues/689)) ([165dd43](https://github.com/jfcoz/helm-chart-of-the-death/commit/165dd43a1fcd99686875ad15334745f9785c2345))
+* **deps:** update ghcr.io/thomassamson/charts/wardpod-agent docker tag to v0.8.49 ([#684](https://github.com/jfcoz/helm-chart-of-the-death/issues/684)) ([806f0d7](https://github.com/jfcoz/helm-chart-of-the-death/commit/806f0d73158a608bb4080780396b67cc5054ba08))
+* **deps:** update helm release argo-cd to v10.20.14 ([#678](https://github.com/jfcoz/helm-chart-of-the-death/issues/678)) ([9e36592](https://github.com/jfcoz/helm-chart-of-the-death/commit/9e3659278604dd318151837cc9f5e88a6a0cd2da))
+
 ## [4.32.3](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.2...helm-chart-of-the-death-4.32.3) (2026-12-24)
 
 
