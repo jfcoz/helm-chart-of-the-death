@@ -955,7 +955,7 @@ policyExclude:
         kind: ValidatingPolicy
     matchConditions:
       - name: skip-by-name-and-namespace
-        expression: "object.metadata.name.startsWith('prometheus-prometheus-node-exporter') && object.metadata.namespace == '{{ .Values.components.monitoring.kubePrometheusStack.namespace }}'"
+        expression: "object.metadata.name.matches('^.*-prometheus-node-exporter.*$') && object.metadata.namespace == '{{ .Values.components.monitoring.kubePrometheusStack.namespace }}'"
 {{- end }}
 
 
