@@ -77,6 +77,8 @@ repositories:
     url: https://charts.jetstack.io
   - name: kedacore
     url: https://kedacore.github.io/charts
+  - name: keycloak
+    url: oci://quay.io/keycloak
   - name: kubernetes-ingress-nginx
     url: https://kubernetes.github.io/ingress-nginx
   - name: kyverno
@@ -633,6 +635,19 @@ components:
         timeout: 10m
       values: {}
       policiesValues: {}
+
+    keycloakOperator:
+      managed: false
+      used: false
+      helmResourcePolicyKeep: true
+      namespace: keycloak-operator
+      chart:
+        name: keycloak-operator-helm
+        version: "26.8.4"
+        repository: keycloak
+      release:
+        timeout: 5m
+      values: {}
 
     falco:
       managed: false

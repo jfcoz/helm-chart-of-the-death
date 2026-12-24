@@ -305,6 +305,18 @@ customRules:
           )
         )
     {{- end }}
+    {{- if include "common.used" .Values.components.security.keycloakOperator }}
+    - macro: k8s_containers
+      override:
+        condition: append
+      condition: |
+        or (
+          k8s.ns.name = "{{ .Values.components.security.keycloakOperator.namespace}}"
+          and container.image.repository in (
+            quay.io/keycloak/keycloak-operator
+          )
+        )
+    {{- end }}
     {{- if include "common.used" .Values.components.security.trivy }}
     - macro: k8s_containers
       override:

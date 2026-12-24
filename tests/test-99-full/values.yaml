@@ -245,6 +245,11 @@ components:
     falco:
       managed: true
       helmResourcePolicyKeep: true
+      namespace: infra-falco
+    keycloakOperator:
+      managed: true
+      helmResourcePolicyKeep: true
+      namespace: infra-keycloak-operator
     trivy:
       managed: true
       helmResourcePolicyKeep: true
