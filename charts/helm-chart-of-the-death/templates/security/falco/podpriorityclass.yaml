@@ -1,8 +1,15 @@
+{{- $me := .Values.components.security.falco }}
+{{- if include "common.managed" $me }}
 apiVersion: scheduling.k8s.io/v1
 kind: PriorityClass
 metadata:
   name: node-security-falco
+  annotations:
+    {{- if $me.helmResourcePolicyKeep }}
+    helm.sh/resource-policy: keep
+    {{- end }}
 value: 100000000
 globalDefault: false
 preemptionPolicy: PreemptLowerPriority
 description: "Falco security agent"
+{{- end }}
