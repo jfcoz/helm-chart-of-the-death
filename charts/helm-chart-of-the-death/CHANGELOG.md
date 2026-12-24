@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.32.3](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.2...helm-chart-of-the-death-4.32.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/thomassamson/charts/wardpod-agent docker tag to v0.8.47 ([#681](https://github.com/jfcoz/helm-chart-of-the-death/issues/681)) ([0276401](https://github.com/jfcoz/helm-chart-of-the-death/commit/0276401dab624fdad41140bf42b2fbd769989693))
+
 ## [4.32.2](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.1...helm-chart-of-the-death-4.32.2) (2026-12-24)
 
 
