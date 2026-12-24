@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.32.2](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.1...helm-chart-of-the-death-4.32.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update helm release kube-prometheus-stack to v96.9.5 ([#675](https://github.com/jfcoz/helm-chart-of-the-death/issues/675)) ([f8fe26a](https://github.com/jfcoz/helm-chart-of-the-death/commit/f8fe26a34efdcd55ff75c0a3c5bdc559e3a6a62e))
+
 ## [4.32.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.0...helm-chart-of-the-death-4.32.1) (2026-12-24)
 
 
