@@ -14,17 +14,10 @@ object_store:
   s3:
     access_key_id: ${ACCESS_KEY_ID}
     secret_access_key: ${SECRET_ACCESS_KEY}
-    endpoint: ${BUCKET_HOST}.cluster.local:${BUCKET_PORT}
-    #endpoint: ${BUCKET_HOST}.cluster.local.:${BUCKET_PORT}
-    # same as ceph-bucket storageClass
-    #region: us-east-1
-    # same as working tempo
-    #region: rook
-    # region from OBC configmap
+    endpoint: ${BUCKET_HOST}:${BUCKET_PORT}
     region: ${BUCKET_REGION}
     insecure: true
     bucket_lookup_type: path
-    dualstack_enabled: false
 
 {{- else if eq .Values.cloudProvider "aws" }}
 type: s3
