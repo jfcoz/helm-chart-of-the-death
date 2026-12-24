@@ -15,7 +15,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Fail if blocking label is present
-        if: contains(github.event.pull_request.labels.*.name, 'do-not-merge')
+        if: contains(github.event.pull_request.labels.*.name, 'do-not-merge') || contains(github.event.pull_request.labels.*.name, 'do-not-test')
         run: |
           echo "::error::PR has the 'do-not-merge' label"
           exit 1
