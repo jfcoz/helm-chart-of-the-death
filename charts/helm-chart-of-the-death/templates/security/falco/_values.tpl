@@ -366,7 +366,7 @@ customRules:
 {{/* values */}}
 {{- define "security.falco.defaultValues" }}
 {{- $me := .Values.components.security.falco }}
-podPriorityClassName: system-node-critical
+podPriorityClassName: node-security-falco
 tty: false
 tolerations:
   - effect: NoSchedule
