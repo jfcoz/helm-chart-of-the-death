@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.32.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.0...helm-chart-of-the-death-4.32.1) (2026-12-24)
+
+
+### Bug Fixes
+
+* **deps:** update helm release datadog to v3.293.1 ([#674](https://github.com/jfcoz/helm-chart-of-the-death/issues/674)) ([062f307](https://github.com/jfcoz/helm-chart-of-the-death/commit/062f30789f1558890046302014ff9662e17056bb))
+
 ## [4.32.0](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.31.9...helm-chart-of-the-death-4.32.0) (2026-12-23)
 
 
