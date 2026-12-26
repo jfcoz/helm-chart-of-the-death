@@ -46,14 +46,15 @@
       ]
     },
     {
-      "customType": "jsonata",
-      "fileFormat": "yaml",
+      // jsonata can’t read helm template
+      "customType": "regex",
       "managerFilePatterns": [
         "/^charts/helm-chart-of-the-death/templates/oci_repository_custom_objects_only\\.yaml$/"
       ],
       "matchStrings": [
-        "$.**[kind = \"OCIRepository\" and spec.url and spec.ref.tag].{ \"depName\": $replace(spec.url, /^oci:\\/\\//, \"\"), \"currentValue\": spec.ref.tag, \"datasource\": \"docker\" }"
-      ]
+        "url:\\s*oci://(?<depName>[^\\s#]+)[\\s\\S]*?ref:\\s*\\n\\s*tag:\\s*[\"']?(?<currentValue>[^\\s\"'#]+)"
+      ],
+      "datasourceTemplate": "docker"
     }
   ]
 }
