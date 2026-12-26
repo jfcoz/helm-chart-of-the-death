@@ -1,5 +1,21 @@
 # Changelog
 
+## [4.33.0](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.4...helm-chart-of-the-death-4.33.0) (2026-12-26)
+
+
+### Features
+
+* expand-env for loki OBC ([#698](https://github.com/jfcoz/helm-chart-of-the-death/issues/698)) ([cfe1841](https://github.com/jfcoz/helm-chart-of-the-death/commit/cfe184178cc6a5b50c4721144fe52ec4bcc7a2fb))
+
+
+### Bug Fixes
+
+* **deps:** update ghcr.io/jfcoz/helm-chart-of-the-death/custom-objects-only docker tag to v0.1.0 ([#701](https://github.com/jfcoz/helm-chart-of-the-death/issues/701)) ([eddd440](https://github.com/jfcoz/helm-chart-of-the-death/commit/eddd440e410ab2be5e359e7a43c335e207461a2b))
+* **deps:** update ghcr.io/thomassamson/charts/wardpod-agent docker tag to v0.8.50 ([#691](https://github.com/jfcoz/helm-chart-of-the-death/issues/691)) ([3b5c8bb](https://github.com/jfcoz/helm-chart-of-the-death/commit/3b5c8bb31b431e66d6cf400f3fdf9aea24164156))
+* **deps:** update helm release kube-prometheus-stack to v96.11.0 ([#696](https://github.com/jfcoz/helm-chart-of-the-death/issues/696)) ([243b9f7](https://github.com/jfcoz/helm-chart-of-the-death/commit/243b9f7d34572ca1dd58e6e5f9cbf510610ca491))
+* **deps:** update helm release loki to v22.8.0 ([#697](https://github.com/jfcoz/helm-chart-of-the-death/issues/697)) ([bdcc2b7](https://github.com/jfcoz/helm-chart-of-the-death/commit/bdcc2b71897d4034349cb6a383867ade6f414c3a))
+* **deps:** update helm release prometheus-postgres-exporter to v8.4.1 ([#695](https://github.com/jfcoz/helm-chart-of-the-death/issues/695)) ([eb4138a](https://github.com/jfcoz/helm-chart-of-the-death/commit/eb4138a26167ef6ae0bbcfc43f09797ca9baa1dc))
+
 ## [4.32.4](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.3...helm-chart-of-the-death-4.32.4) (2026-12-24)
 
 
