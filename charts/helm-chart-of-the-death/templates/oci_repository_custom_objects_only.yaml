@@ -11,4 +11,4 @@ spec:
   interval: 1h
   url: oci://ghcr.io/jfcoz/helm-chart-of-the-death/custom-objects-only
   ref:
-    tag: "0.0.1"
+    tag: "0.1.0"
