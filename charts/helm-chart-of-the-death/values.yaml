@@ -259,7 +259,7 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: kube-prometheus-stack
-        version: "96.9.5"
+        version: "96.11.0"
         repository: prometheus-community
       excludeFromBackup: true
       release:
