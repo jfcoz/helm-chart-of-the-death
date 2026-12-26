@@ -44,6 +44,16 @@
         "$map(components[].*[].*, function($c,$r) { $match(repositories[name=$c.chart.repository].url,/^oci:/) ? { \"datasource\": \"docker\", \"depName\": $replace(repositories[name=$c.chart.repository].url,/^oci:\\/\\//,\"\") & \"/\" & $c.chart.name, \"currentValue\": $c.chart.version } : { \"datasource\": \"helm\", \"depName\": $c.chart.name, \"currentValue\": $c.chart.version, \"registryUrl\": repositories[name=$c.chart.repository].url }})",
         "components.ingress.nginxIngressController.values.controller.image.{\"datasource\": \"docker\", \"depName\": image, \"currentValue\": tag, \"currentDigest\": digest}"
       ]
+    },
+    {
+      "customType": "jsonata",
+      "fileFormat": "yaml",
+      "managerFilePatterns": [
+        "/^charts/helm-chart-of-the-death/templates/oci_repository_custom_objects_only\\.yaml$/"
+      ],
+      "matchStrings": [
+        "$.**[kind = \"OCIRepository\" and spec.url and spec.ref.tag].{ \"depName\": $replace(spec.url, /^oci:\\/\\//, \"\"), \"currentValue\": spec.ref.tag, \"datasource\": \"docker\" }"
+      ]
     }
   ]
 }
