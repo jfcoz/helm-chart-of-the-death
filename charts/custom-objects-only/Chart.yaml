@@ -1,7 +1,7 @@
 apiVersion: v2
 name: custom-objects-only
 description: "Only create objects passed in values"
-version: 0.0.1  # x-release-please-version
+version: 0.1.0  # x-release-please-version
 home: https://github.com/jfcoz/helm-chart-of-the-death
 sources:
   - https://github.com/jfcoz/helm-chart-of-the-death/tree/main/charts/custom-objects-only

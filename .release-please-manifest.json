@@ -1,4 +1,4 @@
 {
   "charts/helm-chart-of-the-death": "4.32.4",
-  "charts/custom-objects-only": "0.0.1"
+  "charts/custom-objects-only": "0.1.0"
 }
