@@ -10,9 +10,15 @@ metadata:
     helm.sh/resource-policy: keep
     {{- end }}
 spec:
+  {{- if or
+           (include "common.managed" .Values.components.monitoring.kubePrometheusStack)
+  }}
   dependsOn:
+    {{- if include "common.managed" .Values.components.monitoring.kubePrometheusStack }}
     - name: prometheus
-      namespace: infra-prometheus
+      namespace: {{ .Values.components.monitoring.kubePrometheusStack.namespace }}
+    {{- end }}
+  {{- end }}
   # include common.fluxcd.release
   {{- include "common.fluxcd.release" (list $ $me) | nindent 2 }}
   {{- include "common.fluxcd.chartSpec" (list $ $me) | nindent 2 }}
