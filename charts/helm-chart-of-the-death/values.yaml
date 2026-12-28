@@ -259,7 +259,7 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: kube-prometheus-stack
-        version: "96.9.5"
+        version: "96.11.0"
         repository: prometheus-community
       excludeFromBackup: true
       release:
@@ -383,7 +383,7 @@ components:
       helmResourcePolicyKeep: true
       chart:
         name: loki
-        version: "22.6.1"
+        version: "22.8.0"
         repository: grafana-community
       excludeFromBackup: true
       release:
@@ -521,7 +521,7 @@ components:
       namespace: infra-blackbox-exporter
       chart:
         name: prometheus-blackbox-exporter
-        version: "12.1.1"
+        version: "13.0.0"
         repository: prometheus-community
       release:
         timeout: 5m
@@ -534,7 +534,7 @@ components:
       namespace: infra-prometheus
       chart:
         name: prometheus-postgres-exporter
-        version: "8.4.0"
+        version: "8.4.1"
         repository: prometheus-community
       release:
         timeout: 5m
@@ -693,7 +693,7 @@ components:
       namespace: infra-wardpod
       chart:
         name: wardpod-agent
-        version: "0.8.49"
+        version: "0.8.50"
         repository: thomassamson-charts
       release:
         timeout: 10m
