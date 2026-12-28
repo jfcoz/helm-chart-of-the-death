@@ -6,6 +6,7 @@ BASE_SHA=""
 HEAD_SHA="HEAD"
 FIXTURES="tests/test-*/values.yaml"
 CHART_DIR="charts/helm-chart-of-the-death"
+SCRIPT_DIR="$(dirname $0)"
 
 function usage {
 	echo "usage: $0 --base base_sha --head head_sha --fixtures tests/test-*/values.yaml" 1>&2
@@ -62,14 +63,18 @@ for head_values in "${head_fixtures[@]}"; do
 
   base_render="$tmp/$fixture.base.yaml"
   head_render="$tmp/$fixture.head.yaml"
+  base_full_render="$tmp/$fixture.full.base.yaml"
+  head_full_render="$tmp/$fixture.full.head.yaml"
 
   helm template test "$base_dir/$CHART_DIR" \
     -f "$head_values" > "$base_render"
   helm template test "$head_dir/$CHART_DIR" \
     -f "$head_values" > "$head_render"
 
-  echo TODO extract_rbac "$base_render" "$tmp/$fixture.base.rbac"
-  echo TODO extract_rbac "$head_render" "$tmp/$fixture.head.rbac"
+  $SCRIPT_DIR/render_helmreleases.sh "$base_render" > "$base_full_render"
+  $SCRIPT_DIR/render_helmreleases.sh "$head_render" > "$head_full_render"
+
+  # TODO: filter results for RBAC only
   # temp for test
   cp "$base_render" "$tmp/$fixture.base.rbac"
   cp "$head_render" "$tmp/$fixture.head.rbac"
