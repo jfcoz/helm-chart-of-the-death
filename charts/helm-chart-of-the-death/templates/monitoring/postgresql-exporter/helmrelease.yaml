@@ -11,12 +11,12 @@ metadata:
     {{- end }}
 spec:
   {{- if or
-           (include "common.used" .Values.components.monitoring.postgresqlExporter)
+           (include "common.managed" .Values.components.monitoring.kubePrometheusStack)
   }}
   dependsOn:
-    {{- if include "common.used" .Values.components.monitoring.postgresqlExporter }}
+    {{- if include "common.managed" .Values.components.monitoring.kubePrometheusStack }}
     - name: prometheus
-      namespace: infra-prometheus
+      namespace: {{ .Values.components.monitoring.kubePrometheusStack.namespace }}
     {{- end }}
   {{- end }}
   # include common.fluxcd.release
