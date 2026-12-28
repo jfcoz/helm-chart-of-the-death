@@ -1,3 +1,5 @@
+cloudProvider: aws
+
 general:
   clusterName: change-me
   grafanaAdminPassword: change_me
@@ -19,3 +21,9 @@ components:
       managed: true
       config:
         deploymentMode: SimpleScalable
+        buckets:
+          chunks: chuncks-bucket
+        aws:
+          region: test-1
+          roleArn: test-role
+
