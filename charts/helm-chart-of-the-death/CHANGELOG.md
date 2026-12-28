@@ -1,5 +1,12 @@
 # Changelog
 
+## [4.33.2](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.33.1...helm-chart-of-the-death-4.33.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* blackbox exporter dependency ([#707](https://github.com/jfcoz/helm-chart-of-the-death/issues/707)) ([e782f55](https://github.com/jfcoz/helm-chart-of-the-death/commit/e782f556a013cbe8bceab3716ac64259e3fd87bd))
+
 ## [4.33.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.33.0...helm-chart-of-the-death-4.33.1) (2026-12-28)
 
 
