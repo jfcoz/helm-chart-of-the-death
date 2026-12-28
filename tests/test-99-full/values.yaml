@@ -1,6 +1,4 @@
-cloudProvider: none
-
-kubernetesDistribution: k3s
+cloudProvider: aws
 
 general:
   clusterName: change-me
@@ -162,6 +160,11 @@ components:
       config:
         # deploymentMode: SimpleScalable / Distributed / SingleBinary
         deploymentMode: Distributed
+        buckets:
+          chunks: chuncks-bucket
+        aws:
+          region: test-1
+          roleArn: test-role
     promtail:
       namespace: infra-promtail
       managed: true
