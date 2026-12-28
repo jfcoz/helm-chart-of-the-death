@@ -1,8 +1,8 @@
 {{- /* loop on components categories */}}
-{{- range keys ($.Values.components) }}
+{{- range keys ($.Values.components) | sortAlpha }}
 {{- $category := . }}
 {{- /* loop on components */}}
-{{- range keys (dig . false $.Values.components) }}
+{{- range keys (dig . false $.Values.components) | sortAlpha }}
 {{- $component := . }}
 {{- $isManaged := dig $category $component "managed" false $.Values.components }}
 {{- $chartRepository := dig $category $component "chart" "repository" "" $.Values.components }}
