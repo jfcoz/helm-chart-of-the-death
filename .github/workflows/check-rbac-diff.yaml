@@ -14,6 +14,8 @@ permissions:
 jobs:
   rbac-diff:
     runs-on: ubuntu-latest
+    outputs:
+      artifact_url: ${{ steps.artifact_upload.outputs.artifact-url }}
     steps:
       - name: Check out PR
         uses: actions/checkout@v4
@@ -42,9 +44,21 @@ jobs:
             --fixtures 'tests/test-*/values.yaml'
 
       - name: Upload RBAC diff
+        id: artifact_upload
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: rbac-diff
           path: rbac-diff/
           if-no-files-found: ignore
+
+  review-artifact:
+    name: review-artifact
+    needs: rbac-diff
+    if: needs.rbac-diff.outputs.artifact_url != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: artifact-review
+      url: ${{ needs.rbac-diff.outputs.artifact_url }}
+    steps:
+      - run: echo "Artifact review approved"
