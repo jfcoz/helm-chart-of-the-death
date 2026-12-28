@@ -1,5 +1,13 @@
 # Changelog
 
+## [4.33.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.33.0...helm-chart-of-the-death-4.33.1) (2026-12-28)
+
+
+### Bug Fixes
+
+* **deps:** update helm release kube-prometheus-stack to v96.11.1 ([#704](https://github.com/jfcoz/helm-chart-of-the-death/issues/704)) ([8f17785](https://github.com/jfcoz/helm-chart-of-the-death/commit/8f17785aaee99193f889f36d978b5ec8e08f1175))
+* postgresql exporter dependency ([#705](https://github.com/jfcoz/helm-chart-of-the-death/issues/705)) ([c23e67c](https://github.com/jfcoz/helm-chart-of-the-death/commit/c23e67c6fbc9d04181765763fa0eecbb15935351))
+
 ## [4.33.0](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.32.4...helm-chart-of-the-death-4.33.0) (2026-12-27)
 
 
