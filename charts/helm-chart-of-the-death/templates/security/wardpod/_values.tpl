@@ -30,6 +30,11 @@ collect:
 scanner:
   serverMatch: true
 
+  {{- if not (((($me.Values).scanner)).registryAuth).existingSecret }}
+  registryAuth:
+    existingSecret: merged-registry-credentials
+  {{- end }}
+
   {{- if not (include "common.used" .Values.components.security.trivy) }}
   cache:
     sizeLimit: 1Gi
