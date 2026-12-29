@@ -1,8 +1,17 @@
 #!/bin/bash
 
+set -euo pipefail
+
+DEBUG=1
+
 function usage {
 	echo "usage: $0 manifests.yaml" 1>&2
 	exit 1
+}
+
+function debug {
+	local message="$1"
+	echo "DEBUG $message" 1>&2
 }
 
 if [ -z "$1" ]; then
@@ -17,13 +26,13 @@ fi
 
 handle_helmrelease() {
   local yaml=$1
-  echo DEBUG HelmRelease found 1>&2
+  debug "HelmRelease found"
   values=$(yq -r '.spec.values // ""' <<<"$yaml")
   name=$(yq -r '.metadata.name // ""' <<<"$yaml")
   namespace=$(yq -r '.metadata.namespace // ""' <<<"$yaml")
   repokind=$(yq -r '.spec.chart.spec.sourceRef.kind // ""' <<<"$yaml")
   chartref_kind=$(yq -r '.spec.chartRef.kind // ""' <<<"$yaml")
-  echo DEBUG namespace=$namespace, name=$name, repokind=$repokind, chartref_kind=$chartref_kind 1>&2
+  debug "namespace=$namespace, name=$name, repokind=$repokind, chartref_kind=$chartref_kind"
   if [ "$repokind" == "HelmRepository" ]; then
     chart=$(yq -r '.spec.chart.spec.chart' <<<"$yaml")
     version=$(yq -r '.spec.chart.spec.version' <<<"$yaml")
@@ -35,7 +44,7 @@ handle_helmrelease() {
     repo_yaml=$(yq -r 'select(.metadata.namespace=="'"$chartref_namespace"'" and .metadata.name=="'"$chartref_name"'" and .kind=="'"$chartref_kind"'")' $MANIFESTS)
     repo_url=$(yq -r '.spec.url' <<<"$repo_yaml")
     repo_tag=$(yq -r '.spec.ref.tag' <<<"$repo_yaml")
-    echo DEBUG repo_url=$repo_url repo_tag=$repo_tag 1>&2
+    debug "repo_url=$repo_url repo_tag=$repo_tag"
     repo_options="$repo_url --version $repo_tag"
   else
     echo "Unsupported $repokind"
