@@ -1,2 +1,3 @@
 **/*.swp
 tests/test-*/render_*
+rbac-diff

@@ -1,0 +1,64 @@
+name: Check RBAC diff
+
+on:
+  pull_request:
+    paths:
+      - "tests/**/values.yaml"
+      - "charts/helm-chart-of-the-death/**"
+      - ".github/workflows/check-rbac-diff.yaml"
+      - "scripts/check-rbac-diff.sh"
+
+permissions:
+  contents: read
+
+jobs:
+  rbac-diff:
+    runs-on: ubuntu-latest
+    outputs:
+      artifact_url: ${{ steps.artifact_upload.outputs.artifact-url }}
+    steps:
+      - name: Check out PR
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Install Helm
+        uses: azure/setup-helm@v4
+        with:
+          version: v3.16.4
+
+      - name: Install yq
+        uses: mikefarah/yq@v4.44.3
+
+      - name: helm repo add
+        run: scripts/helm-repo-add.sh
+
+      - name: Compare RBAC across fixtures
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          bash scripts/check-rbac-diff.sh \
+            --base "$BASE_SHA" \
+            --head "$HEAD_SHA" \
+            --fixtures 'tests/test-*/values.yaml'
+
+      - name: Upload RBAC diff
+        id: artifact_upload
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rbac-diff
+          path: rbac-diff/
+          if-no-files-found: ignore
+
+  review-artifact:
+    name: review-artifact
+    needs: rbac-diff
+    if: needs.rbac-diff.outputs.artifact_url != ''
+    runs-on: ubuntu-latest
+    environment:
+      name: artifact-review
+      url: ${{ needs.rbac-diff.outputs.artifact_url }}
+    steps:
+      - run: echo "Artifact review approved"
