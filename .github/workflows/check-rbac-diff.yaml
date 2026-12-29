@@ -28,7 +28,7 @@ jobs:
           version: v3.22.2
 
       - name: Install yq
-        uses: mikefarah/yq@v4.44.3
+        uses: mikefarah/yq@v4.55.1
 
       - name: helm repo add
         run: scripts/helm-repo-add.sh
