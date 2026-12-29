@@ -46,7 +46,7 @@ jobs:
       - name: Upload RBAC diff
         id: artifact_upload
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: rbac-diff
           path: rbac-diff/
