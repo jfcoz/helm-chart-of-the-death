@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-set -x
+#set -x
 
 BASE_SHA=""
 HEAD_SHA="HEAD"
@@ -51,6 +51,15 @@ head_fixtures=( "$head_dir"/$FIXTURES )
   exit 1
 }
 
+filter_kinds() {
+  # filter multidocs by kind and remove labels and annotations for better diff
+  local expr='true'
+  for kind in Alertmanager Alloy APIService BackupStorageLocation Certificate CiliumNodeConfig ClusterIssuer ConfigMap CronJob CustomResourceDefinition DaemonSet Deployment GitRepository HelmRepository HorizontalPodAutoscaler HTTPRoute Ingress IngressClass Issuer Job Kustomization MutatingWebhookConfiguration Namespace NetworkPolicy PersistentVolumeClaim Pod PodDisruptionBudget PodMonitor PolicyException PriorityClass Prometheus PrometheusRule Schedule Secret Service ServiceAccount ServiceMonitor StatefulSet OCIRepository ValidatingPolicy ValidatingWebhookConfiguration VolumeSnapshotLocation; do
+    expr+=" and .kind != \"$kind\""
+  done
+  yq -r 'select('"$expr"') | del(.metadata.annotations) | del(.metadata.labels)'
+}
+
 for head_values in "${head_fixtures[@]}"; do
   rel_values=${head_values#"$head_dir"/}
   base_values="$base_dir/$rel_values"
@@ -61,23 +70,17 @@ for head_values in "${head_fixtures[@]}"; do
     continue
   fi
 
-  base_render="$tmp/$fixture.base.yaml"
-  head_render="$tmp/$fixture.head.yaml"
-  base_full_render="$tmp/$fixture.full.base.yaml"
-  head_full_render="$tmp/$fixture.full.head.yaml"
+  # first render
+  helm template test "$base_dir/$CHART_DIR" -f "$head_values" > "$tmp/$fixture.base.render1"
+  helm template test "$head_dir/$CHART_DIR" -f "$head_values" > "$tmp/$fixture.head.render1"
 
-  helm template test "$base_dir/$CHART_DIR" \
-    -f "$head_values" > "$base_render"
-  helm template test "$head_dir/$CHART_DIR" \
-    -f "$head_values" > "$head_render"
+  # second render: render HelmRelease of output of fist render
+  $SCRIPT_DIR/render_helmreleases.sh "$tmp/$fixture.base.render1" > "$tmp/$fixture.base.render2"
+  $SCRIPT_DIR/render_helmreleases.sh "$tmp/$fixture.head.render1" > "$tmp/$fixture.head.render2"
 
-  $SCRIPT_DIR/render_helmreleases.sh "$base_render" > "$base_full_render"
-  $SCRIPT_DIR/render_helmreleases.sh "$head_render" > "$head_full_render"
-
-  # TODO: filter results for RBAC only
-  # temp for test
-  cp "$base_render" "$tmp/$fixture.base.rbac"
-  cp "$head_render" "$tmp/$fixture.head.rbac"
+  # extract RBAC manifests
+  cat "$tmp/$fixture.base.render2" | filter_kinds > "$tmp/$fixture.base.rbac"
+  cat "$tmp/$fixture.head.render2" | filter_kinds > "$tmp/$fixture.head.rbac"
 
   if ! diff -u "$tmp/$fixture.base.rbac" "$tmp/$fixture.head.rbac" \
       > "rbac-diff/$fixture.diff"; then

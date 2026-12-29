@@ -2,7 +2,9 @@
 
 set -euo pipefail
 
-DEBUG=1
+DEBUG=0
+dryrun="--dry-run=client"
+apiversions='--api-versions objectbucket.io/v1alpha1,monitoring.coreos.com/v1 --kube-version=1.32.0'
 
 function usage {
 	echo "usage: $0 manifests.yaml" 1>&2
@@ -11,7 +13,9 @@ function usage {
 
 function debug {
 	local message="$1"
-	echo "DEBUG $message" 1>&2
+	if [ $DEBUG -eq 1 ]; then
+		echo "DEBUG $message" 1>&2
+	fi
 }
 
 if [ -z "$1" ]; then
@@ -52,7 +56,7 @@ handle_helmrelease() {
     exit 1
   fi
 
-  helm -n $namespace template $name $repo_options --dry-run=$dryrun $apiversions -f <(printf '%s\n' "$values")
+  helm -n $namespace template $name $repo_options $dryrun $apiversions -f <(printf '%s\n' "$values")
 }
 
 handle_passthrough() {
