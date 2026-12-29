@@ -521,7 +521,7 @@ components:
       namespace: infra-blackbox-exporter
       chart:
         name: prometheus-blackbox-exporter
-        version: "13.0.0"
+        version: "13.0.1"
         repository: prometheus-community
       release:
         timeout: 5m
