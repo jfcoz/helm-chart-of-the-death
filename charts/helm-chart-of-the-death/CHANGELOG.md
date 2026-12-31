@@ -1,5 +1,17 @@
 # Changelog
 
+## [4.34.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.34.0...helm-chart-of-the-death-4.34.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** update cooptilleuls/ingress-nginx-controller docker tag to v1.15.22 ([#722](https://github.com/jfcoz/helm-chart-of-the-death/issues/722)) ([03c6a6b](https://github.com/jfcoz/helm-chart-of-the-death/commit/03c6a6b006db66495ab3a746d964ee90cbd5eea7))
+* **deps:** update helm release argo-cd to v10.20.15 ([#725](https://github.com/jfcoz/helm-chart-of-the-death/issues/725)) ([db50229](https://github.com/jfcoz/helm-chart-of-the-death/commit/db5022992a3a53bdaefb2a70e4ab336aee007a99))
+* **deps:** update helm release argo-cd to v10.21.2 ([#726](https://github.com/jfcoz/helm-chart-of-the-death/issues/726)) ([2a7068b](https://github.com/jfcoz/helm-chart-of-the-death/commit/2a7068b18af03c698393f3c74302cb5833bfcde7))
+* **deps:** update helm release kube-prometheus-stack to v96.13.1 ([#723](https://github.com/jfcoz/helm-chart-of-the-death/issues/723)) ([5e567f3](https://github.com/jfcoz/helm-chart-of-the-death/commit/5e567f3b1317465f9fe96007875011dbeaab244a))
+* **deps:** update helm release kube-prometheus-stack to v96.14.1 ([#727](https://github.com/jfcoz/helm-chart-of-the-death/issues/727)) ([16a569e](https://github.com/jfcoz/helm-chart-of-the-death/commit/16a569e3f4943608e36220aee75d38de01c002a7))
+* **deps:** update helm release loki to v22.8.2 ([#728](https://github.com/jfcoz/helm-chart-of-the-death/issues/728)) ([5f73c27](https://github.com/jfcoz/helm-chart-of-the-death/commit/5f73c272e72d3961af650147bd168e382d28e7ce))
+
 ## [4.34.0](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.33.2...helm-chart-of-the-death-4.34.0) (2026-12-29)
 
 
