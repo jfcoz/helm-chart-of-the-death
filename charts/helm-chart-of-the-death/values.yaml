@@ -695,6 +695,7 @@ components:
         name: wardpod-agent
         version: "0.8.50"
         repository: thomassamson-charts
+      excludeFromBackup: true
       release:
         timeout: 10m
       values: {}

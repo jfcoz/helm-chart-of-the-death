@@ -44,8 +44,12 @@ scanner:
       size: 1Gi
   {{- end }}
 
+{{- if $me.excludeFromBackup }}
 podLabels:
+  # for FileSystemBackup
   velero.io/exclude-from-backup: "true"
+{{- end }}
+
 {{- end }}
 
 
