@@ -1,5 +1,16 @@
 # Changelog
 
+## [4.34.2](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.34.1...helm-chart-of-the-death-4.34.2) (2027-01-02)
+
+
+### Bug Fixes
+
+* **deps:** update helm release argo-cd to v10.21.3 ([#735](https://github.com/jfcoz/helm-chart-of-the-death/issues/735)) ([9000229](https://github.com/jfcoz/helm-chart-of-the-death/commit/900022973e106c4902457d88bb237cd1d5b03380))
+* **deps:** update helm release kube-prometheus-stack to v96.14.2 ([#729](https://github.com/jfcoz/helm-chart-of-the-death/issues/729)) ([1bf1adb](https://github.com/jfcoz/helm-chart-of-the-death/commit/1bf1adbd21d9bb45fdd071618428355a4ed4350f))
+* **deps:** update helm release kube-prometheus-stack to v97 ([#732](https://github.com/jfcoz/helm-chart-of-the-death/issues/732)) ([f6e81bb](https://github.com/jfcoz/helm-chart-of-the-death/commit/f6e81bb8bfab1b065fabca92b717247e6a502fac))
+* **deps:** update helm release loki to v22.8.3 ([#730](https://github.com/jfcoz/helm-chart-of-the-death/issues/730)) ([bf8ca65](https://github.com/jfcoz/helm-chart-of-the-death/commit/bf8ca65977bcc458974d37b5c3a1c1ed2b1badca))
+* **deps:** update helm release loki to v22.8.4 ([#733](https://github.com/jfcoz/helm-chart-of-the-death/issues/733)) ([d53a35f](https://github.com/jfcoz/helm-chart-of-the-death/commit/d53a35f2a28bcc2084527e5bca04b50813dea59d))
+
 ## [4.34.1](https://github.com/jfcoz/helm-chart-of-the-death/compare/helm-chart-of-the-death-4.34.0...helm-chart-of-the-death-4.34.1) (2026-12-31)
 
 
