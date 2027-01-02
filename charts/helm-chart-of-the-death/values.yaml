@@ -134,7 +134,7 @@ components:
       namespace: infra-argocd
       chart:
         name: argo-cd
-        version: "10.21.2"
+        version: "10.21.3"
         repository: argo
       issuer: letsencrypt-production
       release:
